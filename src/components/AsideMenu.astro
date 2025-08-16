@@ -1,0 +1,61 @@
+---
+import Hamburger from "./icons/Hamburger.astro";
+import Home from "./icons/Home.astro";
+import Library from "./icons/Library.astro";
+import Search from "./icons/Search.astro";
+import SideMenuItem from "./SideMenuItem.astro";
+import SideMenuCard from './SideMenuCard.astro'
+
+import {playlists} from '@/lib/data'
+---
+
+<nav class=" flex flex-col flex-1 gap-2">
+
+    <div class=" rounded-xl p-2 bg-[#060606]">
+        <ul>
+
+            <SideMenuItem href="/">
+             <Home/>
+             Home
+            
+            </SideMenuItem>
+
+
+        </ul>
+
+        <ul>
+
+            <SideMenuItem href="/">
+             
+             <Search/>
+             Buscar
+            
+            </SideMenuItem>
+
+
+        </ul>
+
+
+    </div>
+
+    <div class=" rounded-xl p-2 bg-[#060606] flex-1">
+
+        <ul>
+
+            <SideMenuItem href="/">
+             
+             <Library/>
+             Biblioteca
+            
+            </SideMenuItem>
+
+
+        </ul>
+
+        {
+            playlists.map(playlist => <SideMenuCard playlist={playlist} />)
+        }
+        
+    </div>
+
+</nav>

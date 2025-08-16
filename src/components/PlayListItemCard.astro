@@ -1,0 +1,22 @@
+---
+import type { Playlist } from '@/lib/data';
+
+interface Props {
+  playlist: Playlist;
+}
+
+const { playlist } = Astro.props;
+const { id, cover, title, artists, color } = playlist;
+
+const artistsString = artists.join(', ');
+---
+
+<a href={`/album/${playlist.id}`} class="group relative w-48">
+  <div class="aspect-square overflow-hidden rounded-xl">
+    <img src={cover} alt={playlist.title} class="w-full h-full object-cover transition-transform duration-200 group-hover:scale-110" />
+  </div>
+  <div class="mt-2 px-2">
+    <h4 class="font-medium text-sm line-clamp-1">{title}</h4>
+    <span class="text-xs text-gray-400 line-clamp-1">{artistsString}</span>
+  </div>
+</a>

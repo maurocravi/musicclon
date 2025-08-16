@@ -1,3 +1,10 @@
+---
+import { ViewTransitions } from 'astro:transitions';
+import '../styles/global.css'
+import AsideMenu from "../components/AsideMenu.astro"
+import MediaPlayer from '../components/MediaPlayer.svelte';
+---
+
 <!doctype html>
 <html lang="en">
 	<head>
@@ -5,18 +12,49 @@
 		<meta name="viewport" content="width=device-width" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+		<title>YouTube Music Clone</title>
+		<ViewTransitions />
 	</head>
 	<body>
-		<slot />
+
+		<div id="app" class="relative h-screen p-2 gap-2">
+
+			<aside class="[grid-area:aside] flex flex-col overflow-y-auto rounded-xl">
+
+				<AsideMenu/>
+
+			</aside>
+
+			<main class="[grid-area:main] rounded-xl overflow-y-auto">
+				<slot />
+				
+			</main>
+
+			<footer class="[grid-area:player] px-5 place-content-center min-h-[90px] bg-[#212121] rounded-xl">
+				<MediaPlayer client:load transition:persist />
+			</footer>
+
+		</div>
+
 	</body>
 </html>
 
 <style>
+	#app{
+	display: grid;
+	grid-template-areas: 
+	"aside main main"
+	"player player player";
+	grid-template-columns: 350px 1fr;
+	grid-template-rows: 1fr auto;
+	background-color: black;
+
+}
 	html,
 	body {
 		margin: 0;
 		width: 100%;
 		height: 100%;
 	}
+
 </style>
